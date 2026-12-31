@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Well Control Exam Trainer — مدرب امتحان السيطرة على البئر</title>
+<meta name="description" content="Free bilingual (Arabic/English) well control exam trainer with original IWCF-style practice questions, explanations, scoring and a printable training certificate.">
+<style>
+:root{
+  --bg:#0b0b0d; --panel:#15151a; --panel2:#1c1c22; --line:#2c2c35;
+  --gold:#d4af37; --gold2:#f3d97b; --text:#f4f1e6; --muted:#b9b3a3;
+  --green:#35c759; --red:#ff453a; --amber:#ffb340; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+body{background:radial-gradient(900px 500px at 50% -10%,#2a2410 0%,var(--bg) 60%) fixed,var(--bg);
+  min-height:100vh;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px 6px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo .mark{width:44px;height:44px;flex:0 0 44px;border:2px solid var(--gold);border-radius:12px;
+  display:grid;place-items:center;font-size:22px;background:#191510}
+.logo h1{font-size:19px;margin:0;line-height:1.25;color:var(--gold2)}
+.logo p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+button{font-family:inherit;cursor:pointer}
+.lang-btn{background:var(--panel2);color:var(--gold2);border:1px solid var(--gold);
+  border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;min-height:44px;flex:0 0 auto}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.card h2{margin:0 0 8px;font-size:21px;color:var(--gold2)}
+.card p{color:var(--muted);line-height:1.7;margin:6px 0}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:520px){.mode-grid{grid-template-columns:1fr}}
+.mode{border:1.5px solid var(--line);background:#101014;border-radius:16px;padding:18px;text-align:start;
+  color:var(--text);min-height:118px;width:100%}
+.mode:hover,.mode.sel{border-color:var(--gold);background:#1d190e}
+.mode .ic{font-size:30px;display:block;margin-bottom:8px}
+.mode b{font-size:18px;color:var(--gold2);display:block;margin-bottom:5px}
+.mode span{color:var(--muted);font-size:14px;line-height:1.6;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{background:#101014;color:var(--text);border:1px solid var(--line);border-radius:999px;
+  padding:10px 14px;font-size:14px;min-height:44px}
+.chip.sel{background:var(--gold);color:#171205;border-color:var(--gold);font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row .lbl b{display:block;font-size:16px}.row .lbl span{color:var(--muted);font-size:13px}
+.switch{position:relative;width:56px;height:32px;flex:0 0 56px}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:#33333d;border-radius:999px;transition:.2s}
+.switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;
+  border-radius:50%;background:#ddd;transition:.2s}
+.switch input:checked + i{background:var(--gold)}
+.switch input:checked + i::after{transform:translateX(-24px);background:#171205}
+[dir="ltr"] .switch input:checked + i::after{transform:translateX(24px)}
+.big-btn{display:block;width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;
+  border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:900;min-height:56px;margin-top:16px}
+.big-btn:active{transform:scale(.99)}
+.ghost-btn{display:block;width:100%;background:transparent;color:var(--gold2);border:1.5px solid var(--gold);
+  border-radius:14px;padding:14px;font-size:17px;font-weight:800;min-height:52px;margin-top:10px}
+.best{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.best div{flex:1;min-width:130px;background:#101014;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.best b{font-size:24px;color:var(--gold2);display:block}
+.best span{font-size:12.5px;color:var(--muted)}
+.hidden{display:none!important}
+/* quiz */
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.pill{background:#101014;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.pill.gold{color:var(--gold2);border-color:var(--gold)}
+.progress{height:12px;background:#26262f;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:999px;transition:width .35s}
+.timerbar{height:7px;background:#26262f;border-radius:999px;overflow:hidden;margin:6px 0 0}
+.timerbar i{display:block;height:100%;width:100%;background:var(--green);transition:width .25s linear}
+.timerbar i.low{background:var(--red)}
+.qcat{color:var(--gold);font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.qtext{font-size:21px;line-height:1.65;font-weight:700;margin:8px 0 16px;overflow-wrap:break-word}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:#101014;color:var(--text);
+  border:1.5px solid var(--line);border-radius:14px;padding:15px;font-size:16.5px;line-height:1.55;
+  margin:9px 0;min-height:56px}
+.opt .key{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);
+  color:var(--gold2);display:grid;place-items:center;font-weight:900;font-size:14px}
+.opt:not(:disabled):hover{border-color:var(--gold)}
+.opt.correct{border-color:var(--green);background:rgba(53,199,89,.13)}
+.opt.correct .key{background:var(--green);border-color:var(--green);color:#06280f}
+.opt.wrong{border-color:var(--red);background:rgba(255,69,58,.12)}
+.opt.wrong .key{background:var(--red);border-color:var(--red);color:#2b0503}
+.opt:disabled{cursor:default;opacity:.92}
+.explain{border-inline-start:4px solid var(--gold);background:#1d190e;border-radius:12px;
+  padding:14px 16px;margin-top:14px;line-height:1.75;font-size:15.5px}
+.explain b{color:var(--gold2)}
+.verdict{font-size:19px;font-weight:900;margin-bottom:4px}
+.verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+/* result */
+.score-ring{width:168px;height:168px;margin:8px auto;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--gold) calc(var(--p)*1%),#2a2a33 0)}
+.score-ring div{width:138px;height:138px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center}
+.score-ring b{font-size:38px;color:var(--gold2);line-height:1}
+.score-ring span{font-size:12.5px;color:var(--muted)}
+.pass{color:var(--green);font-size:24px;font-weight:900;text-align:center}
+.fail{color:var(--amber);font-size:24px;font-weight:900;text-align:center}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(max-width:520px){.stat-grid{grid-template-columns:repeat(3,1fr);gap:7px}}
+.stat{background:#101014;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{font-size:22px;color:var(--gold2);display:block}.stat span{font-size:12px;color:var(--muted)}
+.catrow{margin:10px 0}
+.catrow .top{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:5px}
+.catbar{height:10px;background:#26262f;border-radius:999px;overflow:hidden}
+.catbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.review{border-top:1px solid var(--line);padding:13px 0;line-height:1.65;font-size:15px}
+.review .rq{font-weight:700}
+.review .ra{color:var(--red)}.review .rc{color:var(--green)}.review .re{color:var(--muted)}
+input[type="text"]{width:100%;background:#101014;border:1.5px solid var(--line);border-radius:12px;
+  color:var(--text);padding:14px;font-size:17px;font-family:inherit;min-height:52px}
+input[type="text"]:focus{outline:none;border-color:var(--gold)}
+/* certificate */
+.cert{background:linear-gradient(180deg,#1e1a10,#141208);border:3px double var(--gold);border-radius:10px;
+  padding:30px 22px;text-align:center;margin-top:16px;color:#f7efD2}
+.cert .seal{font-size:46px}
+.cert h3{color:var(--gold2);font-size:26px;margin:8px 0 2px}
+.cert .sub{color:var(--muted);font-size:14px}
+.cert .name{font-size:30px;font-weight:900;color:#fff;border-bottom:1.5px solid var(--gold);
+  display:inline-block;padding:4px 26px 8px;margin:16px 0 6px;overflow-wrap:break-word;max-width:100%}
+.cert .meta{line-height:1.9;font-size:16px}
+.cert .disc{margin-top:18px;border:1.5px dashed var(--amber);color:var(--amber);border-radius:10px;
+  padding:10px;font-size:13.5px;line-height:1.7;font-weight:700}
+footer{color:var(--muted);font-size:12.5px;line-height:1.8;text-align:center;padding:14px 8px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media print{
+  body{background:#fff;padding:0}
+  header,footer,#home,#quiz,#result-main,.no-print{display:none!important}
+  #cert-wrap{display:block!important}
+  .cert{background:#fff;color:#222;border-color:#b8860b;box-shadow:none;margin:0}
+  .cert h3{color:#8a6508}.cert .name{color:#111;border-color:#b8860b}
+  .cert .sub{color:#555}.cert .disc{color:#8a5a00;border-color:#b8860b}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">
+    <div class="mark">🛢️</div>
+    <div><h1 id="app-title"></h1><p id="app-sub"></p></div>
+  </div>
+  <button class="lang-btn" id="lang-btn" type="button"></button>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="card">
+    <h2 id="home-h"></h2>
+    <p id="home-p"></p>
+    <div class="mode-grid">
+      <button class="mode sel" id="mode-practice" type="button">
+        <span class="ic">🎯</span><b id="mode-practice-t"></b><span id="mode-practice-d"></span>
+      </button>
+      <button class="mode" id="mode-exam" type="button">
+        <span class="ic">🏆</span><b id="mode-exam-t"></b><span id="mode-exam-d"></span>
+      </button>
+    </div>
+    <div id="cat-box">
+      <p style="margin-top:16px"><b id="cat-label" style="color:var(--gold2)"></b></p>
+      <div class="chips" id="cat-chips"></div>
+    </div>
+    <div class="row">
+      <div class="lbl"><b id="timer-t"></b><span id="timer-d"></span></div>
+      <label class="switch"><input type="checkbox" id="timer-toggle"><i></i></label>
+    </div>
+    <div class="row">
+      <div class="lbl"><b id="sound-t"></b><span id="sound-d"></span></div>
+      <label class="switch"><input type="checkbox" id="sound-toggle" checked><i></i></label>
+    </div>
+    <button class="big-btn" id="start-btn" type="button"></button>
+    <div class="best" id="best-box"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <div class="card">
+    <div class="hud">
+      <span class="pill gold" id="hud-q"></span>
+      <span class="pill" id="hud-score"></span>
+      <span class="pill" id="hud-streak"></span>
+      <span class="pill hidden" id="hud-time"></span>
+    </div>
+    <div class="progress"><i id="prog-bar"></i></div>
+    <div class="timerbar hidden" id="timer-wrap"><i id="timer-bar"></i></div>
+    <p class="qcat" id="q-cat" style="margin-top:16px"></p>
+    <div class="qtext" id="q-text"></div>
+    <div id="opts"></div>
+    <div id="explain-box" class="hidden"></div>
+    <button class="big-btn hidden" id="next-btn" type="button"></button>
+    <button class="ghost-btn" id="quit-btn" type="button"></button>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="hidden">
+  <div class="card" id="result-main">
+    <h2 id="res-h" style="text-align:center"></h2>
+    <div class="score-ring" id="score-ring"><div><div><b id="res-pct"></b><br><span id="res-pct-lbl"></span></div></div></div>
+    <div id="res-verdict"></div>
+    <p id="res-msg" style="text-align:center"></p>
+    <div class="stat-grid">
+      <div class="stat"><b id="st-correct"></b><span id="st-correct-l"></span></div>
+      <div class="stat"><b id="st-points"></b><span id="st-points-l"></span></div>
+      <div class="stat"><b id="st-streak"></b><span id="st-streak-l"></span></div>
+    </div>
+    <h2 id="cat-res-h" style="font-size:18px"></h2>
+    <div id="cat-res"></div>
+    <h2 id="review-h" style="font-size:18px;margin-top:20px"></h2>
+    <div id="review-list"></div>
+    <button class="big-btn" id="again-btn" type="button"></button>
+    <button class="ghost-btn" id="home-btn" type="button"></button>
+  </div>
+  <div class="card" id="cert-wrap">
+    <h2 id="cert-h" class="no-print"></h2>
+    <p id="cert-p" class="no-print"></p>
+    <input type="text" id="cert-name" class="no-print" maxlength="60" autocomplete="name">
+    <button class="ghost-btn no-print" id="cert-btn" type="button"></button>
+    <div id="cert-slot"></div>
+    <button class="big-btn hidden no-print" id="print-btn" type="button"></button>
+  </div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+<script>
+"use strict";
+/* ===== Pure logic (tested by test.js) ===== */
+var PASS_MARK = 70;          /* percent needed to pass */
+var EXAM_QUESTIONS = 25;     /* questions in a full exam */
+var SECONDS_PER_QUESTION = 60;
+
+var CATS = {
+  hydro:   {en:"Hydrostatics",        ar:"الهيدروستاتيك"},
+  kick:    {en:"Kick Detection",      ar:"كشف الكيك"},
+  shutin:  {en:"Shut-In",             ar:"الإغلاق (Shut-In)"},
+  kill:    {en:"Kill Methods",        ar:"طرق القتل"},
+  choke:   {en:"Choke Operations",    ar:"عمليات الچوك"},
+  bop:     {en:"BOP Equipment",       ar:"معدات الـBOP"},
+  barrier: {en:"Well Barriers",       ar:"حواجز البئر"}
+};
+
+var T = {
+  en:{title:"Well Control Exam Trainer", sub:"Original IWCF-style practice • Arabic / English",
+    langBtn:"العربية",
+    homeH:"Train like it's the real exam 🎓",
+    homeP:"Original practice questions written for this trainer — hydrostatics, kick detection, shut-in, kill methods, choke, BOP and barriers. Every answer comes with an explanation.",
+    practiceT:"Practice mode", practiceD:"Pick a category, learn at your pace, explanation after every answer.",
+    examT:"Full exam", examD:"25 mixed questions from all categories. Pass mark 70%.",
+    catLabel:"Category (practice)", allCats:"All categories",
+    timerT:"Timer ⏱️", timerD:"60 seconds per question, with time bonus points.",
+    soundT:"Sound & vibration 🔊", soundD:"Short feedback tones on each answer.",
+    start:"Start ▶", bestPct:"Best result", bestPts:"Best points", noBest:"No result yet — be the first!",
+    question:"Question", of:"of", points:"pts", streak:"streak",
+    correct:"✅ Correct!", wrong:"❌ Not quite", timeout:"⏰ Time's up!",
+    why:"Why:", next:"Next question ▶", finish:"See result 🏁", quit:"Quit to home",
+    resH:"Your result", pctLbl:"score", pass:"🏆 PASS", fail:"📚 Keep training",
+    passMsg:"Great work — at or above the 70% pass mark. Keep it sharp with another round.",
+    failMsg:"Below the 70% pass mark this time. Review the explanations below and try again.",
+    stCorrect:"Correct answers", stPoints:"Points", stStreak:"Best streak",
+    catResH:"Result by category", reviewH:"Review your mistakes",
+    reviewNone:"Perfect — no mistakes to review! 🎉",
+    yourAns:"Your answer", rightAns:"Correct answer", noAns:"(no answer — time out)",
+    again:"Play again 🔁", home:"Home",
+    certH:"🎓 Training certificate", certP:"Type your name and generate a printable certificate of this training result.",
+    certNamePh:"Your full name…", certBtn:"Generate certificate",
+    certTitle:"Certificate of Training", certSub:"Well Control Exam Trainer",
+    certAwarded:"This is to certify that", certCompleted:"completed a well-control training exam with a result of",
+    certOn:"on", print:"🖨️ Print / Save as PDF",
+    certDisc:"⚠️ TRAINING CERTIFICATE ONLY — this is not an official IWCF certificate, is not issued by any certifying body, and does not qualify the holder for well-control duties.",
+    foot:"Free open-source training tool. All questions are original and written for practice; this app is not affiliated with or endorsed by IWCF. Always follow your company well-control procedures on the rig.",
+    newBest:"🌟 New best result!" },
+  ar:{title:"مدرب امتحان السيطرة على البئر", sub:"أسئلة تدريبية أصلية بأسلوب IWCF • عربي / English",
+    langBtn:"English",
+    homeH:"تدرّب كأنك بالامتحان الحقيقي 🎓",
+    homeP:"أسئلة تدريبية أصلية مكتوبة خصيصاً لهذا المدرب — هيدروستاتيك، كشف الكيك، الإغلاق، طرق القتل، الچوك، الـBOP والحواجز. كل إجابة وياها شرح.",
+    practiceT:"وضع التدريب", practiceD:"اختار فئة وتعلّم على راحتك، مع شرح بعد كل إجابة.",
+    examT:"امتحان كامل", examD:"٢٥ سؤالاً مخلوطاً من كل الفئات. نسبة النجاح ٧٠٪.",
+    catLabel:"الفئة (للتدريب)", allCats:"كل الفئات",
+    timerT:"المؤقت ⏱️", timerD:"٦٠ ثانية لكل سؤال، مع نقاط إضافية للسرعة.",
+    soundT:"الصوت والاهتزاز 🔊", soundD:"نغمات قصيرة بعد كل إجابة.",
+    start:"ابدأ ▶", bestPct:"أفضل نتيجة", bestPts:"أفضل نقاط", noBest:"لا توجد نتيجة بعد — كن أول من يجرّب!",
+    question:"السؤال", of:"من", points:"نقطة", streak:"سلسلة",
+    correct:"✅ صح!", wrong:"❌ مو تمام", timeout:"⏰ انتهى الوقت!",
+    why:"الشرح:", next:"السؤال التالي ▶", finish:"شوف النتيجة 🏁", quit:"خروج للرئيسية",
+    resH:"نتيجتك", pctLbl:"النتيجة", pass:"🏆 ناجح", fail:"📚 واصل التدريب",
+    passMsg:"شغل ممتاز — وصلت لنسبة النجاح ٧٠٪ أو أكثر. حافظ على مستواك بجولة ثانية.",
+    failMsg:"هذه المرة تحت نسبة النجاح ٧٠٪. راجع الشروحات تحت وحاول مرة ثانية.",
+    stCorrect:"إجابات صحيحة", stPoints:"النقاط", stStreak:"أطول سلسلة",
+    catResH:"النتيجة حسب الفئة", reviewH:"راجع أخطاءك",
+    reviewNone:"ممتاز — ما عندك أخطاء تراجعها! 🎉",
+    yourAns:"إجابتك", rightAns:"الإجابة الصحيحة", noAns:"(بدون إجابة — انتهى الوقت)",
+    again:"العب مرة ثانية 🔁", home:"الرئيسية",
+    certH:"🎓 شهادة تدريبية", certP:"اكتب اسمك وأنشئ شهادة قابلة للطباعة بنتيجة هذا التدريب.",
+    certNamePh:"اسمك الكامل…", certBtn:"إنشاء الشهادة",
+    certTitle:"شهادة تدريب", certSub:"مدرب امتحان السيطرة على البئر",
+    certAwarded:"نشهد بأن", certCompleted:"أكمل امتحاناً تدريبياً في السيطرة على البئر بنتيجة",
+    certOn:"بتاريخ", print:"🖨️ طباعة / حفظ PDF",
+    certDisc:"⚠️ شهادة تدريبية فقط — هذه ليست شهادة IWCF رسمية، ولا صادرة عن أي جهة اعتماد، ولا تخوّل صاحبها القيام بمهام السيطرة على البئر.",
+    foot:"أداة تدريب مجانية مفتوحة المصدر. كل الأسئلة أصلية ومكتوبة للتدريب؛ هذا التطبيق غير تابع لـIWCF ولا معتمد منها. التزم دائماً بإجراءات السيطرة على البئر الخاصة بشركتك في موقع الحفر.",
+    newBest:"🌟 أفضل نتيجة جديدة!" }
+};
+
+/* Original questions written for this trainer. a = index of correct option. */
+var QUESTIONS = [
+/* ---- Hydrostatics ---- */
+{c:"hydro",a:1,
+ q:{en:"What is the hydrostatic pressure of 10.0 ppg mud at 10,000 ft TVD?",
+    ar:"ما الضغط الهيدروستاتيكي لطين وزنه 10.0 ppg عند عمق عمودي حقيقي 10,000 قدم؟"},
+ o:{en:["4,800 psi","5,200 psi","5,600 psi","10,000 psi"],
+    ar:["4,800 psi","5,200 psi","5,600 psi","10,000 psi"]},
+ e:{en:"P = 0.052 × MW × TVD = 0.052 × 10.0 × 10,000 = 5,200 psi.",
+    ar:"الضغط = 0.052 × وزن الطين × العمق العمودي = 0.052 × 10.0 × 10,000 = 5,200 psi."}},
+{c:"hydro",a:2,
+ q:{en:"Formation pressure is 6,240 psi at 12,000 ft TVD. What is the equivalent mud weight (EMW)?",
+    ar:"ضغط التكوين 6,240 psi عند عمق عمودي 12,000 قدم. ما وزن الطين المكافئ (EMW)؟"},
+ o:{en:["9.0 ppg","9.5 ppg","10.0 ppg","11.0 ppg"],
+    ar:["9.0 ppg","9.5 ppg","10.0 ppg","11.0 ppg"]},
+ e:{en:"EMW = P ÷ (0.052 × TVD) = 6,240 ÷ (0.052 × 12,000) = 6,240 ÷ 624 = 10.0 ppg.",
+    ar:"EMW = الضغط ÷ (0.052 × العمق) = 6,240 ÷ (0.052 × 12,000) = 6,240 ÷ 624 = 10.0 ppg."}},
+{c:"hydro",a:0,
+ q:{en:"Mud weight is 9.6 ppg, SIDPP is 250 psi at 9,600 ft TVD. What kill mud weight balances the formation?",
+    ar:"وزن الطين 9.6 ppg وضغط SIDPP يساوي 250 psi عند عمق 9,600 قدم. ما وزن طين القتل الذي يوازن التكوين؟"},
+ o:{en:["10.1 ppg","9.85 ppg","10.6 ppg","11.1 ppg"],
+    ar:["10.1 ppg","9.85 ppg","10.6 ppg","11.1 ppg"]},
+ e:{en:"KMW = MW + SIDPP ÷ (0.052 × TVD) = 9.6 + 250 ÷ 499.2 ≈ 9.6 + 0.5 = 10.1 ppg.",
+    ar:"وزن القتل = وزن الطين + SIDPP ÷ (0.052 × العمق) = 9.6 + 250 ÷ 499.2 ≈ 9.6 + 0.5 = 10.1 ppg."}},
+{c:"hydro",a:3,
+ q:{en:"What is the pressure gradient of 12.0 ppg mud?",
+    ar:"ما تدرّج الضغط لطين وزنه 12.0 ppg؟"},
+ o:{en:["0.433 psi/ft","0.520 psi/ft","0.576 psi/ft","0.624 psi/ft"],
+    ar:["0.433 psi/ft","0.520 psi/ft","0.576 psi/ft","0.624 psi/ft"]},
+ e:{en:"Gradient = 0.052 × MW = 0.052 × 12.0 = 0.624 psi/ft.",
+    ar:"التدرج = 0.052 × وزن الطين = 0.052 × 12.0 = 0.624 psi/ft."}},
+{c:"hydro",a:1,
+ q:{en:"In a deviated well, measured depth is 13,000 ft and TVD is 10,000 ft. Which depth is used for hydrostatic pressure at the bit?",
+    ar:"في بئر مائلة، العمق المقاس 13,000 قدم والعمق العمودي الحقيقي 10,000 قدم. أي عمق يُستخدم لحساب الضغط الهيدروستاتيكي عند رأس الحفر؟"},
+ o:{en:["Measured depth, 13,000 ft","True vertical depth, 10,000 ft","The average of the two","Horizontal displacement"],
+    ar:["العمق المقاس 13,000 قدم","العمق العمودي الحقيقي 10,000 قدم","متوسط العمقين","الإزاحة الأفقية"]},
+ e:{en:"Hydrostatic pressure depends only on the vertical height of the fluid column — TVD, never measured depth.",
+    ar:"الضغط الهيدروستاتيكي يعتمد فقط على الارتفاع العمودي لعمود السائل — أي العمق العمودي الحقيقي وليس العمق المقاس."}},
+{c:"hydro",a:2,
+ q:{en:"Formation pressure is 5,000 psi and bottom-hole pressure from the mud column is 5,200 psi. The well is:",
+    ar:"ضغط التكوين 5,000 psi وضغط قاع البئر من عمود الطين 5,200 psi. البئر في حالة:"},
+ o:{en:["Underbalanced by 200 psi","Balanced","Overbalanced by 200 psi","Overbalanced by 5,200 psi"],
+    ar:["نقص توازن بمقدار 200 psi","توازن تام","زيادة توازن بمقدار 200 psi","زيادة توازن بمقدار 5,200 psi"]},
+ e:{en:"Overbalance = BHP − formation pressure = 5,200 − 5,000 = 200 psi. The mud column is the primary barrier.",
+    ar:"زيادة التوازن = ضغط القاع − ضغط التكوين = 5,200 − 5,000 = 200 psi. عمود الطين هو الحاجز الأساسي."}},
+{c:"hydro",a:0,
+ q:{en:"Mud weight falls by 0.5 ppg (gas cutting / dilution) in a 10,000 ft TVD well. By how much does bottom-hole pressure drop?",
+    ar:"انخفض وزن الطين بمقدار 0.5 ppg (قطع غازي / تخفيف) في بئر عمقه العمودي 10,000 قدم. كم ينخفض ضغط قاع البئر؟"},
+ o:{en:["260 psi","130 psi","520 psi","52 psi"],
+    ar:["260 psi","130 psi","520 psi","52 psi"]},
+ e:{en:"ΔP = 0.052 × ΔMW × TVD = 0.052 × 0.5 × 10,000 = 260 psi — enough to turn overbalance into a kick.",
+    ar:"تغير الضغط = 0.052 × تغير الوزن × العمق = 0.052 × 0.5 × 10,000 = 260 psi — وهو كافٍ لتحويل زيادة التوازن إلى كيك."}},
+/* ---- Kick detection ---- */
+{c:"kick",a:1,
+ q:{en:"While drilling at a constant pump rate, which is the most reliable early sign of a kick?",
+    ar:"أثناء الحفر بمعدل ضخ ثابت، ما العلامة المبكرة الأكثر موثوقية على حدوث كيك؟"},
+ o:{en:["Rotary torque slowly rising","Return flow increasing with a pit gain","Mud temperature rising","Standpipe pressure slowly rising"],
+    ar:["ارتفاع عزم الدوران ببطء","زيادة تدفق الراجع مع زيادة في حوض الطين","ارتفاع حرارة الطين","ارتفاع ضغط الستاند بايب ببطء"]},
+ e:{en:"Influx entering the well adds volume: flow out exceeds flow in and the pit gains. That is the classic early kick sign while drilling.",
+    ar:"الدخول (Influx) يضيف حجماً للبئر: التدفق الخارج يزيد عن الداخل ويزيد حوض الطين. هذه هي العلامة المبكرة الكلاسيكية للكيك أثناء الحفر."}},
+{c:"kick",a:2,
+ q:{en:"During a connection, pumps are off and the well continues to flow. What does this indicate?",
+    ar:"أثناء عمل وصلة (Connection) المضخات متوقفة والبئر ما زال يتدفق. ماذا يدل ذلك؟"},
+ o:{en:["Normal ballooning, keep drilling","The flow meter is faulty","The well is flowing — a kick; shut in and check","Mud is too heavy"],
+    ar:["انتفاخ طبيعي، واصل الحفر","عداد التدفق عاطل","البئر يتدفق — كيك؛ أغلق البئر وتحقق","الطين ثقيل أكثر من اللازم"]},
+ e:{en:"With pumps off there should be no flow. Continued flow on a flow check means formation fluid is entering — shut in.",
+    ar:"مع توقف المضخات يجب ألا يكون هناك تدفق. استمرار التدفق عند فحص التدفق يعني دخول سائل التكوين — أغلق البئر."}},
+{c:"kick",a:0,
+ q:{en:"You get a sudden drilling break (ROP jumps) in a pressure-transition zone. What is the correct first response?",
+    ar:"حدث كسر حفر مفاجئ (قفزة في سرعة الحفر) في منطقة انتقال ضغط. ما الاستجابة الصحيحة الأولى؟"},
+ o:{en:["Stop, pick up off bottom and flow-check the well","Drill ahead faster to get through it","Increase mud weight immediately by 1 ppg","Reduce pump rate and keep drilling"],
+    ar:["توقف، ارفع عن القاع وافحص تدفق البئر","احفر بسرعة أكبر لتجاوز المنطقة","ارفع وزن الطين فوراً بمقدار 1 ppg","قلل معدل الضخ وواصل الحفر"]},
+ e:{en:"A drilling break can mean entering a higher-pressure, more porous formation. Stop and flow-check before drilling ahead.",
+    ar:"كسر الحفر قد يعني دخول تكوين أعلى ضغطاً وأكثر مسامية. توقف وافحص التدفق قبل مواصلة الحفر."}},
+{c:"kick",a:3,
+ q:{en:"Which combination is a classic kick sign while drilling?",
+    ar:"أي تركيبة هي علامة كلاسيكية للكيك أثناء الحفر؟"},
+ o:{en:["Pump pressure up, SPM down","Pit level falling, flow out falling","Torque up, ROP down","Pump pressure down, SPM up, pit gaining"],
+    ar:["ضغط المضخة يرتفع وSPM ينخفض","مستوى الحوض ينخفض والتدفق الخارج ينخفض","العزم يرتفع وسرعة الحفر تنخفض","ضغط المضخة ينخفض وSPM يرتفع والحوض يزيد"]},
+ e:{en:"Lighter influx in the annulus unloads the well: pump pressure falls, pump speed rises, and the pit gains volume.",
+    ar:"الدخول الأخف في الفراغ الحلقي يخفف حمل البئر: ينخفض ضغط المضخة، ترتفع سرعتها، ويزيد حجم الحوض."}},
+{c:"kick",a:1,
+ q:{en:"While tripping out, the hole takes much less fill than the steel volume removed. This suggests:",
+    ar:"أثناء السحب للخارج، البئر يأخذ كمية تعبئة أقل بكثير من حجم الحديد المسحوب. هذا يشير إلى:"},
+ o:{en:["The trip tank is too small","Formation fluid is entering the well (kick)","Mud weight is too high","The drill pipe is plugged"],
+    ar:["خزان التعبئة صغير جداً","سائل التكوين يدخل البئر (كيك)","وزن الطين مرتفع جداً","أنبوب الحفر مسدود"]},
+ e:{en:"If the hole does not take the correct fill volume, something else — formation fluid — is taking its place. Stop and flow-check.",
+    ar:"إذا لم يأخذ البئر حجم التعبئة الصحيح، فشيء آخر — سائل التكوين — يحل محله. توقف وافحص التدفق."}},
+{c:"kick",a:2,
+ q:{en:"Gas-cut mud returns to surface but pit volume and flow rate are steady. What is the best interpretation?",
+    ar:"طين مقطوع بالغاز يعود إلى السطح لكن حجم الحوض ومعدل التدفق ثابتان. ما التفسير الأفضل؟"},
+ o:{en:["It is always a kick — shut in at once","Ignore it completely","It may be drilled/entrained gas, not necessarily a kick — monitor pit and flow closely","Increase rotary speed to degas"],
+    ar:["هو دائماً كيك — أغلق فوراً","تجاهله تماماً","قد يكون غازاً محفوراً/محبوساً وليس بالضرورة كيكاً — راقب الحوض والتدفق عن قرب","ارفع سرعة الدوران لإزالة الغاز"]},
+ e:{en:"Gas-cut mud alone is not proof of a kick; drilled gas can cut the mud. Pit gain and flow increase are the deciding signs.",
+    ar:"الطين المقطوع بالغاز وحده ليس دليلاً على كيك؛ الغاز المحفور قد يقطع الطين. زيادة الحوض والتدفق هما العلامتان الحاسمتان."}},
+{c:"kick",a:0,
+ q:{en:"What is the main purpose of a flow check?",
+    ar:"ما الغرض الرئيسي من فحص التدفق (Flow Check)؟"},
+ o:{en:["To confirm whether the well flows with pumps off","To measure mud viscosity","To test the choke","To calibrate the pit sensor"],
+    ar:["التأكد مما إذا كان البئر يتدفق والمضخات متوقفة","قياس لزوجة الطين","اختبار الچوك","معايرة حساس الحوض"]},
+ e:{en:"A flow check stops the pumps and observes the well: any continued flow means the well is underbalanced and taking influx.",
+    ar:"فحص التدفق يوقف المضخات ويراقب البئر: أي تدفق مستمر يعني أن البئر ناقص التوازن ويأخذ دخولاً."}},
+/* ---- Shut-in ---- */
+{c:"shutin",a:1,
+ q:{en:"In a hard shut-in, what is the sequence?",
+    ar:"في الإغلاق الصلب (Hard Shut-In)، ما التسلسل؟"},
+ o:{en:["Close BOP with choke open, then close choke","Choke is already closed when the BOP is closed","Open the choke fully, then close BOP","Close the choke after pressures stabilise"],
+    ar:["إغلاق الـBOP والچوك مفتوح، ثم إغلاق الچوك","الچوك مغلق أصلاً عند إغلاق الـBOP","فتح الچوك بالكامل ثم إغلاق الـBOP","إغلاق الچوك بعد استقرار الضغوط"]},
+ e:{en:"Hard shut-in: the choke is closed before/with the BOP — faster, less influx, but a bigger pressure surge. Soft shut-in opens the choke first to reduce water hammer.",
+    ar:"الإغلاق الصلب: الچوك مغلق قبل/مع الـBOP — أسرع ودخول أقل لكن موجة ضغط أكبر. الإغلاق الناعم يفتح الچوك أولاً لتقليل المطرقة المائية."}},
+{c:"shutin",a:2,
+ q:{en:"What does SIDPP (shut-in drill pipe pressure) represent?",
+    ar:"ماذا يمثل ضغط SIDPP (ضغط أنبوب الحفر عند الإغلاق)؟"},
+ o:{en:["Pressure at the casing shoe","Friction pressure in the annulus","Formation pressure minus hydrostatic pressure in the drill pipe","Choke line pressure loss"],
+    ar:["الضغط عند حذاء التغليف","ضغط الاحتكاك في الفراغ الحلقي","ضغط التكوين ناقص الضغط الهيدروستاتيكي في أنبوب الحفر","فقدان الضغط في خط الچوك"]},
+ e:{en:"The drill pipe contains known mud, so SIDPP = formation pressure − drill-pipe hydrostatic. It is used to calculate kill mud weight.",
+    ar:"أنبوب الحفر يحتوي طيناً معلوماً، لذا SIDPP = ضغط التكوين − هيدروستاتيك أنبوب الحفر. ويُستخدم لحساب وزن طين القتل."}},
+{c:"shutin",a:0,
+ q:{en:"After shut-in, SICP is higher than SIDPP mainly because:",
+    ar:"بعد الإغلاق، يكون SICP أعلى من SIDPP أساساً لأن:"},
+ o:{en:["The influx in the annulus is lighter than mud","The choke is plugged","The drill pipe is full of gas","The BOP is leaking"],
+    ar:["الدخول في الفراغ الحلقي أخف من الطين","الچوك مسدود","أنبوب الحفر مليء بالغاز","الـBOP يسرّب"]},
+ e:{en:"The annulus column contains lighter influx, so its hydrostatic is less and more surface pressure (SICP) is needed to balance the same formation pressure.",
+    ar:"عمود الفراغ الحلقي يحتوي دخولاً أخف، فهيدروستاتيكه أقل ويحتاج ضغط سطح أكبر (SICP) لموازنة نفس ضغط التكوين."}},
+{c:"shutin",a:3,
+ q:{en:"Immediately after shutting in a kick, what must be recorded?",
+    ar:"مباشرة بعد إغلاق كيك، ما الذي يجب تسجيله؟"},
+ o:{en:["Only the pit gain","Mud viscosity and temperature","Rotary torque","SIDPP, SICP, pit gain and time of shut-in"],
+    ar:["زيادة الحوض فقط","لزوجة الطين وحرارته","عزم الدوران","SIDPP وSICP وزيادة الحوض ووقت الإغلاق"]},
+ e:{en:"SIDPP gives kill weight, SICP and pit gain describe the influx, and time lets you track gas migration. Record all four.",
+    ar:"SIDPP يعطي وزن القتل، وSICP وزيادة الحوض يصفان الدخول، والوقت يتيح تتبع هجرة الغاز. سجّل الأربعة كلها."}},
+{c:"shutin",a:1,
+ q:{en:"A kick is detected while tripping with drill pipe in the hole. The correct shut-in approach is to:",
+    ar:"تم كشف كيك أثناء السحب وأنبوب الحفر داخل البئر. طريقة الإغلاق الصحيحة هي:"},
+ o:{en:["Keep tripping out quickly","Stop, space out, install and close the full-opening safety valve, then close the annular preventer","Close the pipe rams on a tool joint","Pump kill mud down the annulus"],
+    ar:["مواصلة السحب بسرعة","التوقف، التباعد الصحيح، تركيب وإغلاق صمام الأمان كامل الفتح، ثم إغلاق المانع الحلقي","إغلاق رامات الأنبوب على وصلة أداة","ضخ طين القتل في الفراغ الحلقي"]},
+ e:{en:"Tripping shut-in: stop, space out so a tool joint is not in the preventer, fit the full-opening safety valve (FOSV), close it, then close the annular.",
+    ar:"إغلاق أثناء السحب: توقف، باعد بحيث لا تكون وصلة أداة داخل المانع، ركّب صمام الأمان كامل الفتح (FOSV) وأغلقه، ثم أغلق المانع الحلقي."}},
+{c:"shutin",a:2,
+ q:{en:"Shut in on a gas kick with no circulation, SIDPP and SICP both rise by the same amount over time. This indicates:",
+    ar:"عند الإغلاق على كيك غازي دون تدوير، يرتفع SIDPP وSICP بنفس المقدار مع الوقت. هذا يدل على:"},
+ o:{en:["The choke is leaking","More influx entering","Gas migrating up the annulus","The formation is fracturing"],
+    ar:["الچوك يسرّب","دخول المزيد من السائل","هجرة الغاز لأعلى في الفراغ الحلقي","التكوين يتكسر"]},
+ e:{en:"Migrating gas cannot expand in a shut-in well, so it carries bottom-hole pressure upward: both surface pressures rise together, equally.",
+    ar:"الغاز المهاجر لا يستطيع التمدد في بئر مغلق، فيحمل ضغط القاع لأعلى: يرتفع ضغطا السطح معاً وبالتساوي."}},
+{c:"shutin",a:0,
+ q:{en:"Casing shoe at 6,000 ft TVD, fracture EMW 14.0 ppg, current mud 10.0 ppg. What is the MAASP?",
+    ar:"حذاء التغليف عند 6,000 قدم عمودي، وزن التكسر المكافئ 14.0 ppg، والطين الحالي 10.0 ppg. ما قيمة MAASP؟"},
+ o:{en:["1,248 psi","2,496 psi","624 psi","4,368 psi"],
+    ar:["1,248 psi","2,496 psi","624 psi","4,368 psi"]},
+ e:{en:"MAASP = (Frac EMW − MW) × 0.052 × shoe TVD = (14 − 10) × 0.052 × 6,000 = 1,248 psi.",
+    ar:"MAASP = (وزن التكسر − وزن الطين) × 0.052 × عمق الحذاء = (14 − 10) × 0.052 × 6,000 = 1,248 psi."}},
+/* ---- Kill methods ---- */
+{c:"kill",a:1,
+ q:{en:"In the Driller's Method, what happens in the first circulation?",
+    ar:"في طريقة الحفار (Driller's Method)، ماذا يحدث في التدويرة الأولى؟"},
+ o:{en:["Kill mud is pumped to bottom","The influx is circulated out with the original mud at constant BHP","The well is bullheaded","Gas is bled off through the choke only"],
+    ar:["يُضخ طين القتل إلى القاع","يُدوَّر الدخول للخارج بالطين الأصلي مع ثبات ضغط القاع","يُدفع البئر بطريقة Bullheading","يُفرَّغ الغاز عبر الچوك فقط"]},
+ e:{en:"Driller's Method uses two circulations: first remove the influx with original mud, then circulate kill mud. It can start immediately.",
+    ar:"طريقة الحفار تستخدم تدويرتين: أولاً إخراج الدخول بالطين الأصلي، ثم تدوير طين القتل. ويمكن البدء بها فوراً."}},
+{c:"kill",a:2,
+ q:{en:"What is the main advantage of Wait & Weight over Driller's Method?",
+    ar:"ما الميزة الرئيسية لطريقة الانتظار والوزن (Wait & Weight) على طريقة الحفار؟"},
+ o:{en:["It needs no kill sheet","It uses no choke","One circulation and generally lower casing pressures","It works without a BOP"],
+    ar:["لا تحتاج ورقة قتل","لا تستخدم الچوك","تدويرة واحدة وضغوط تغليف أقل عموماً","تعمل دون BOP"]},
+ e:{en:"Wait & Weight mixes kill mud first, then kills in one circulation with lower peak casing pressure — but waiting lets gas migrate.",
+    ar:"الانتظار والوزن يخلط طين القتل أولاً ثم يقتل بتدويرة واحدة وبضغط تغليف ذروة أقل — لكن الانتظار يسمح بهجرة الغاز."}},
+{c:"kill",a:0,
+ q:{en:"SIDPP is 400 psi and slow-circulating-rate pressure is 600 psi. What is the initial circulating pressure (ICP)?",
+    ar:"SIDPP يساوي 400 psi وضغط معدل التدوير البطيء 600 psi. ما ضغط التدوير الابتدائي (ICP)؟"},
+ o:{en:["1,000 psi","200 psi","600 psi","400 psi"],
+    ar:["1,000 psi","200 psi","600 psi","400 psi"]},
+ e:{en:"ICP = SIDPP + SCR pressure = 400 + 600 = 1,000 psi, held on the drill pipe gauge at the start of the kill.",
+    ar:"ICP = SIDPP + ضغط التدوير البطيء = 400 + 600 = 1,000 psi، ويُحافظ عليه على عداد أنبوب الحفر عند بدء القتل."}},
+{c:"kill",a:3,
+ q:{en:"SCR pressure is 600 psi with 10.0 ppg mud. Kill mud is 11.0 ppg. What is the final circulating pressure (FCP)?",
+    ar:"ضغط التدوير البطيء 600 psi بطين 10.0 ppg. طين القتل 11.0 ppg. ما ضغط التدوير النهائي (FCP)؟"},
+ o:{en:["545 psi","600 psi","1,100 psi","660 psi"],
+    ar:["545 psi","600 psi","1,100 psi","660 psi"]},
+ e:{en:"FCP = SCR × KMW ÷ OMW = 600 × 11.0 ÷ 10.0 = 660 psi, once kill mud reaches the bit.",
+    ar:"FCP = ضغط التدوير البطيء × وزن القتل ÷ الوزن الأصلي = 600 × 11.0 ÷ 10.0 = 660 psi، عندما يصل طين القتل إلى رأس الحفر."}},
+{c:"kill",a:1,
+ q:{en:"What is the governing principle of all conventional kill methods?",
+    ar:"ما المبدأ الحاكم لكل طرق القتل التقليدية؟"},
+ o:{en:["Keep casing pressure constant","Keep bottom-hole pressure constant, slightly above formation pressure","Keep pump rate as high as possible","Keep pit volume constant"],
+    ar:["إبقاء ضغط التغليف ثابتاً","إبقاء ضغط قاع البئر ثابتاً وأعلى بقليل من ضغط التكوين","إبقاء معدل الضخ أعلى ما يمكن","إبقاء حجم الحوض ثابتاً"]},
+ e:{en:"Constant-BHP principle: hold bottom-hole pressure just above formation pressure so no more influx enters and the shoe is not fractured.",
+    ar:"مبدأ ثبات ضغط القاع: إبقاء ضغط قاع البئر أعلى بقليل من ضغط التكوين حتى لا يدخل دخول إضافي ولا يتكسر الحذاء."}},
+{c:"kill",a:2,
+ q:{en:"The drill string is plugged and circulation is impossible, but gas is migrating. Which method controls pressure?",
+    ar:"سلسلة الحفر مسدودة والتدوير مستحيل، لكن الغاز يهاجر. أي طريقة تسيطر على الضغط؟"},
+ o:{en:["Driller's Method","Wait & Weight","Volumetric method — bleed measured mud volumes as gas migrates","Increase pump rate"],
+    ar:["طريقة الحفار","الانتظار والوزن","الطريقة الحجمية — تفريغ أحجام طين مقاسة أثناء هجرة الغاز","زيادة معدل الضخ"]},
+ e:{en:"The volumetric method lets gas migrate and bleeds off measured mud volumes to allow expansion while holding BHP constant, when circulation is not possible.",
+    ar:"الطريقة الحجمية تسمح بهجرة الغاز وتفرّغ أحجام طين مقاسة للسماح بالتمدد مع ثبات ضغط القاع، عندما يكون التدوير غير ممكن."}},
+{c:"kill",a:0,
+ q:{en:"Bullheading (pumping the influx back into the formation) is mainly considered when:",
+    ar:"الدفع العكسي Bullheading (ضخ الدخول عائداً إلى التكوين) يُنظر فيه أساساً عندما:"},
+ o:{en:["Circulating the influx out is not possible or is too dangerous (e.g. toxic gas, no string in hole)","The kick is very small","Mud weight is already correct","The choke is working perfectly"],
+    ar:["تدوير الدخول للخارج غير ممكن أو خطير جداً (مثل غاز سام، أو لا توجد سلسلة في البئر)","الكيك صغير جداً","وزن الطين صحيح أصلاً","الچوك يعمل بشكل ممتاز"]},
+ e:{en:"Bullheading forces influx back into the formation. It risks fracturing and underground flow, so it is used when normal circulation is impossible or unsafe.",
+    ar:"Bullheading يدفع الدخول عائداً إلى التكوين. يخاطر بالتكسير والتدفق تحت الأرض، لذا يُستخدم عندما يكون التدوير الطبيعي مستحيلاً أو غير آمن."}},
+/* ---- Choke ---- */
+{c:"choke",a:1,
+ q:{en:"During a kill circulation, what does the choke primarily control?",
+    ar:"أثناء تدوير القتل، ماذا يسيطر عليه الچوك أساساً؟"},
+ o:{en:["Pump speed","Casing (annulus) back-pressure, and therefore bottom-hole pressure","Mud viscosity","Rotary torque"],
+    ar:["سرعة المضخة","الضغط الخلفي للتغليف (الفراغ الحلقي)، وبالتالي ضغط قاع البئر","لزوجة الطين","عزم الدوران"]},
+ e:{en:"The choke applies adjustable back-pressure on the annulus. Adjusting it holds BHP constant while the influx is circulated out.",
+    ar:"الچوك يطبق ضغطاً خلفياً قابلاً للتعديل على الفراغ الحلقي. تعديله يبقي ضغط القاع ثابتاً أثناء تدوير الدخول للخارج."}},
+{c:"choke",a:2,
+ q:{en:"During the kill, drill pipe pressure is rising above the schedule. To bring BHP back down you should:",
+    ar:"أثناء القتل، ضغط أنبوب الحفر يرتفع فوق الجدول. لإعادة ضغط القاع للأسفل يجب أن:"},
+ o:{en:["Close the choke further","Increase pump rate","Open the choke slightly","Stop the pumps"],
+    ar:["تغلق الچوك أكثر","تزيد معدل الضخ","تفتح الچوك قليلاً","توقف المضخات"]},
+ e:{en:"Rising drill pipe pressure means BHP is too high. Opening the choke a little reduces back-pressure and restores the schedule.",
+    ar:"ارتفاع ضغط أنبوب الحفر يعني أن ضغط القاع مرتفع جداً. فتح الچوك قليلاً يقلل الضغط الخلفي ويعيد الجدول."}},
+{c:"choke",a:0,
+ q:{en:"While circulating a gas kick out, casing pressure typically peaks when:",
+    ar:"أثناء تدوير كيك غازي للخارج، يبلغ ضغط التغليف ذروته عادةً عندما:"},
+ o:{en:["The gas reaches surface / is at the choke","The pumps are started","Kill mud reaches the bit","The well is first shut in"],
+    ar:["يصل الغاز إلى السطح / يكون عند الچوك","تبدأ المضخات","يصل طين القتل إلى رأس الحفر","يُغلق البئر أول مرة"]},
+ e:{en:"As gas expands near surface, the annulus hydrostatic falls and choke pressure must rise to compensate — peaking as gas passes the choke, then dropping.",
+    ar:"عندما يتمدد الغاز قرب السطح، ينخفض هيدروستاتيك الفراغ الحلقي ويجب أن يرتفع ضغط الچوك للتعويض — يبلغ الذروة عند مرور الغاز بالچوك ثم ينخفض."}},
+{c:"choke",a:3,
+ q:{en:"Casing pressure rises steadily while returns through the choke fall. A likely cause is:",
+    ar:"ضغط التغليف يرتفع باستمرار بينما الراجع عبر الچوك ينخفض. سبب محتمل هو:"},
+ o:{en:["Choke fully open","Gas reaching surface","Kill mud at the bit","Choke plugging (e.g. debris / hydrate)"],
+    ar:["الچوك مفتوح بالكامل","وصول الغاز إلى السطح","طين القتل عند رأس الحفر","انسداد الچوك (مثل حطام / هيدرات)"]},
+ e:{en:"Rising pressure with falling returns points to a plugging choke. Switch to the backup choke and keep BHP under control.",
+    ar:"ارتفاع الضغط مع انخفاض الراجع يشير إلى انسداد الچوك. انتقل إلى الچوك الاحتياطي وحافظ على السيطرة على ضغط القاع."}},
+{c:"choke",a:1,
+ q:{en:"Why is a slow circulating rate used for the kill?",
+    ar:"لماذا يُستخدم معدل تدوير بطيء للقتل؟"},
+ o:{en:["To save fuel","Lower friction/ECD, less shoe stress, and time to control the choke","To make gas expand faster","To increase pit gain"],
+    ar:["لتوفير الوقود","احتكاك/ECD أقل، إجهاد أقل على الحذاء، ووقت للسيطرة على الچوك","لجعل الغاز يتمدد أسرع","لزيادة زيادة الحوض"]},
+ e:{en:"Slow rates reduce annular friction and equivalent circulating density, protect the shoe, and give the choke operator time to react.",
+    ar:"المعدلات البطيئة تقلل احتكاك الفراغ الحلقي والكثافة المكافئة أثناء التدوير، وتحمي الحذاء، وتمنح مشغّل الچوك وقتاً للاستجابة."}},
+{c:"choke",a:2,
+ q:{en:"During the kill the choke is washed out (eroded) and casing pressure falls. The correct action is to:",
+    ar:"أثناء القتل تآكل الچوك (Washout) وانخفض ضغط التغليف. الإجراء الصحيح هو:"},
+ o:{en:["Open the choke fully","Stop the kill and wait","Switch to the backup choke and restore the pressure schedule","Increase mud weight at once"],
+    ar:["فتح الچوك بالكامل","إيقاف القتل والانتظار","الانتقال إلى الچوك الاحتياطي واستعادة جدول الضغط","زيادة وزن الطين فوراً"]},
+ e:{en:"A washed-out choke can no longer hold back-pressure, so BHP falls and more influx may enter. Line up the backup choke immediately.",
+    ar:"الچوك المتآكل لا يستطيع الحفاظ على الضغط الخلفي، فينخفض ضغط القاع وقد يدخل دخول إضافي. جهّز الچوك الاحتياطي فوراً."}},
+/* ---- BOP ---- */
+{c:"bop",a:0,
+ q:{en:"What is the key advantage of an annular preventer?",
+    ar:"ما الميزة الأساسية للمانع الحلقي (Annular Preventer)؟"},
+ o:{en:["It seals around different pipe sizes and shapes, and can close on open hole","It cuts the drill pipe","It never needs testing","It replaces the choke manifold"],
+    ar:["يختم حول أحجام وأشكال أنابيب مختلفة، ويمكنه الإغلاق على بئر مفتوح","يقطع أنبوب الحفر","لا يحتاج اختباراً أبداً","يحل محل مشعب الچوك"]},
+ e:{en:"The annular's elastomer element squeezes around almost any shape — pipe, kelly, tool joints — and can close on open hole within its rating.",
+    ar:"عنصر المانع الحلقي المطاطي ينضغط حول أي شكل تقريباً — أنبوب، كيلي، وصلات أدوات — ويمكنه الإغلاق على بئر مفتوح ضمن حدوده."}},
+{c:"bop",a:1,
+ q:{en:"Pipe rams will seal correctly only when:",
+    ar:"رامات الأنبوب (Pipe Rams) تختم بشكل صحيح فقط عندما:"},
+ o:{en:["Any pipe is in the hole","The correct ram size matches the pipe in the hole, with no tool joint across the rams","The well is flowing hard","The annular is open"],
+    ar:["يوجد أي أنبوب في البئر","حجم الرام الصحيح يطابق الأنبوب في البئر، دون وصلة أداة عبر الرامات","البئر يتدفق بقوة","المانع الحلقي مفتوح"]},
+ e:{en:"Pipe rams are size-specific and cannot seal on a tool joint or upset. Space out so plain pipe body is across the rams.",
+    ar:"رامات الأنبوب خاصة بحجم معين ولا تختم على وصلة أداة أو انتفاخ. باعد بحيث يكون جسم الأنبوب الأملس عبر الرامات."}},
+{c:"bop",a:2,
+ q:{en:"Blind/shear rams are designed to:",
+    ar:"رامات العمياء/القص (Blind/Shear Rams) مصممة لـ:"},
+ o:{en:["Seal around drill collars for drilling","Hang off the string","Cut the pipe and seal the open hole in an emergency","Test casing pressure"],
+    ar:["الختم حول أطواق الحفر أثناء الحفر","تعليق السلسلة","قطع الأنبوب وختم البئر المفتوح في حالة طارئة","اختبار ضغط التغليف"]},
+ e:{en:"Shear rams cut the pipe and blind rams seal the empty hole — a last-resort emergency barrier, not a routine shut-in tool.",
+    ar:"رامات القص تقطع الأنبوب ورامات العمياء تختم البئر الفارغ — حاجز طارئ أخير، وليست أداة إغلاق روتينية."}},
+{c:"bop",a:3,
+ q:{en:"What is the purpose of the BOP accumulator unit?",
+    ar:"ما غرض وحدة مجمّع الـBOP (Accumulator)؟"},
+ o:{en:["To mix kill mud","To measure pit gain","To cool the hydraulic fluid","To store pressurised hydraulic energy so BOP functions work even if pumps/power fail"],
+    ar:["خلط طين القتل","قياس زيادة الحوض","تبريد السائل الهيدروليكي","تخزين طاقة هيدروليكية مضغوطة لتعمل وظائف الـBOP حتى لو فشلت المضخات/الطاقة"]},
+ e:{en:"Accumulator bottles store hydraulic fluid under nitrogen pressure, providing enough volume to operate BOP functions without the pumps.",
+    ar:"قناني المجمّع تخزن سائلاً هيدروليكياً تحت ضغط النيتروجين، وتوفر حجماً كافياً لتشغيل وظائف الـBOP دون المضخات."}},
+{c:"bop",a:0,
+ q:{en:"An inside BOP / float valve in the drill string primarily:",
+    ar:"الـBOP الداخلي / صمام عدم الرجوع في سلسلة الحفر أساساً:"},
+ o:{en:["Prevents flow back up the drill string","Increases pump pressure","Seals the annulus","Measures SIDPP directly"],
+    ar:["يمنع التدفق الراجع لأعلى سلسلة الحفر","يزيد ضغط المضخة","يختم الفراغ الحلقي","يقيس SIDPP مباشرة"]},
+ e:{en:"A float/inside BOP is a check valve in the string: it stops formation fluid flowing up inside the drill pipe. Note it can make SIDPP reading indirect.",
+    ar:"صمام عدم الرجوع/الـBOP الداخلي صمام فحص في السلسلة: يوقف تدفق سائل التكوين لأعلى داخل أنبوب الحفر. لاحظ أنه قد يجعل قراءة SIDPP غير مباشرة."}},
+{c:"bop",a:1,
+ q:{en:"A diverter system is used mainly for:",
+    ar:"نظام المحوّل (Diverter) يُستخدم أساساً لـ:"},
+ o:{en:["High-pressure deep gas kicks","Shallow gas: divert flow away from the rig rather than shut in on weak formations","Killing the well with barite","Testing the BOP stack"],
+    ar:["كيكات غاز عميقة عالية الضغط","الغاز الضحل: تحويل التدفق بعيداً عن الحفارة بدل الإغلاق على تكوينات ضعيفة","قتل البئر بالباريت","اختبار مجموعة الـBOP"]},
+ e:{en:"In shallow, weak formations, shutting in could fracture to surface. A diverter routes flow overboard through large lines instead.",
+    ar:"في التكوينات الضحلة الضعيفة، الإغلاق قد يكسر إلى السطح. المحوّل يوجّه التدفق للخارج عبر خطوط كبيرة بدلاً من ذلك."}},
+{c:"bop",a:2,
+ q:{en:"After nippling up a BOP stack, before drilling ahead it must be:",
+    ar:"بعد تركيب مجموعة الـBOP، وقبل مواصلة الحفر يجب أن:"},
+ o:{en:["Painted and photographed","Left untested to save time","Pressure/function tested to the required pressures and documented","Tested only if a kick occurs"],
+    ar:["تُصبغ وتُصوَّر","تُترك دون اختبار لتوفير الوقت","تُختبر بالضغط/الوظيفة إلى الضغوط المطلوبة وتُوثَّق","تُختبر فقط إذا حدث كيك"]},
+ e:{en:"BOP equipment is pressure- and function-tested after installation and at required intervals, with results documented — it is your secondary barrier.",
+    ar:"معدات الـBOP تُختبر بالضغط والوظيفة بعد التركيب وعلى فترات مطلوبة، مع توثيق النتائج — فهي حاجزك الثانوي."}},
+/* ---- Barriers ---- */
+{c:"barrier",a:0,
+ q:{en:"What is normally the primary well barrier while drilling?",
+    ar:"ما الحاجز الأساسي للبئر عادةً أثناء الحفر؟"},
+ o:{en:["The hydrostatic mud column","The BOP stack","The choke manifold","The rig floor"],
+    ar:["عمود الطين الهيدروستاتيكي","مجموعة الـBOP","مشعب الچوك","أرضية الحفارة"]},
+ e:{en:"The mud column's hydrostatic pressure is the primary barrier. The BOP system is the secondary barrier if the primary fails.",
+    ar:"الضغط الهيدروستاتيكي لعمود الطين هو الحاجز الأساسي. نظام الـBOP هو الحاجز الثانوي إذا فشل الأساسي."}},
+{c:"barrier",a:1,
+ q:{en:"The two-barrier principle means:",
+    ar:"مبدأ الحاجزين يعني:"},
+ o:{en:["Two people must watch the pit","At least two independent, verified barrier envelopes should prevent uncontrolled flow","Two chokes must always be open","Mud weight must be doubled"],
+    ar:["شخصان يجب أن يراقبا الحوض","حاجزان مستقلان ومتحقق منهما على الأقل يجب أن يمنعا التدفق غير المسيطر عليه","چوكان يجب أن يكونا مفتوحين دائماً","وزن الطين يجب أن يُضاعف"]},
+ e:{en:"Well integrity relies on two independent barrier envelopes, so a single failure does not cause uncontrolled flow to surface/environment.",
+    ar:"سلامة البئر تعتمد على حاجزين مستقلين، فلا يسبب فشل واحد تدفقاً غير مسيطر عليه إلى السطح/البيئة."}},
+{c:"barrier",a:2,
+ q:{en:"Which set contains only well barrier elements?",
+    ar:"أي مجموعة تحتوي فقط على عناصر حاجز للبئر؟"},
+ o:{en:["Top drive, mud pumps, shale shaker","Drawworks, mast, rotary table","Casing, cement, wellhead, BOP","Pit, degasser, centrifuge"],
+    ar:["المحرك العلوي، مضخات الطين، هزاز الصخر","الونش، البرج، طاولة الدوران","التغليف، الأسمنت، رأس البئر، الـBOP","الحوض، مزيل الغاز، الطارد المركزي"]},
+ e:{en:"Casing, cement, wellhead and BOP are barrier elements that together form barrier envelopes. Surface drilling equipment is not.",
+    ar:"التغليف والأسمنت ورأس البئر والـBOP عناصر حاجز تشكل معاً أغلفة الحواجز. معدات الحفر السطحية ليست كذلك."}},
+{c:"barrier",a:3,
+ q:{en:"If the primary barrier (mud column) is lost to a kick, the secondary barrier is:",
+    ar:"إذا فُقد الحاجز الأساسي (عمود الطين) بسبب كيك، فالحاجز الثانوي هو:"},
+ o:{en:["The trip tank","The mud-gas separator alone","The standpipe","The BOP system (preventers, choke manifold, valves)"],
+    ar:["خزان التعبئة","فاصل الغاز والطين وحده","الستاند بايب","نظام الـBOP (المانعات، مشعب الچوك، الصمامات)"]},
+ e:{en:"Shutting in on the BOP system restores control when the mud column no longer overbalances the formation.",
+    ar:"الإغلاق على نظام الـBOP يعيد السيطرة عندما لا يعود عمود الطين متفوقاً على ضغط التكوين."}},
+{c:"barrier",a:0,
+ q:{en:"A barrier is only counted as a barrier if it is:",
+    ar:"الحاجز يُحسب حاجزاً فقط إذا كان:"},
+ o:{en:["Verified/tested and monitored, with known acceptance criteria","Painted gold","Installed recently","Mentioned in a meeting"],
+    ar:["متحققاً منه/مختبراً ومراقباً، بمعايير قبول معلومة","مصبوغاً بالذهبي","مركّباً حديثاً","مذكوراً في اجتماع"]},
+ e:{en:"Barrier management requires each barrier to be verified by test or monitoring against defined acceptance criteria — assumed barriers do not count.",
+    ar:"إدارة الحواجز تتطلب التحقق من كل حاجز بالاختبار أو المراقبة وفق معايير قبول محددة — الحواجز المفترضة لا تُحسب."}},
+{c:"barrier",a:1,
+ q:{en:"A leak-off / formation integrity test at the casing shoe mainly establishes:",
+    ar:"اختبار التسرب/سلامة التكوين عند حذاء التغليف يحدد أساساً:"},
+ o:{en:["Mud viscosity limit","The pressure limit at the shoe, used for MAASP and kick tolerance","BOP closing time","Choke size"],
+    ar:["حد لزوجة الطين","حد الضغط عند الحذاء، المستخدم لـMAASP وتحمل الكيك","وقت إغلاق الـBOP","حجم الچوك"]},
+ e:{en:"FIT/LOT measures formation strength at the shoe. From it you calculate MAASP and how large a kick the well can tolerate.",
+    ar:"اختبار FIT/LOT يقيس قوة التكوين عند الحذاء. ومنه تحسب MAASP وحجم الكيك الذي يستطيع البئر تحمله."}},
+{c:"barrier",a:2,
+ q:{en:"Kick tolerance describes:",
+    ar:"تحمّل الكيك (Kick Tolerance) يصف:"},
+ o:{en:["How long the crew can work","The maximum pit volume","The maximum influx volume/pressure the well can take and still be shut in/killed without fracturing the shoe","The choke opening percentage"],
+    ar:["كم يستطيع الطاقم العمل","أقصى حجم للحوض","أقصى حجم/ضغط دخول يستطيع البئر أخذه وما زال يُغلق/يُقتل دون كسر الحذاء","نسبة فتح الچوك"]},
+ e:{en:"Kick tolerance combines shoe strength, mud weight and geometry: the largest kick you can shut in and circulate out without breaking down the shoe.",
+    ar:"تحمل الكيك يجمع قوة الحذاء ووزن الطين والهندسة: أكبر كيك تستطيع إغلاقه وتدويره للخارج دون كسر الحذاء."}}
+];
+
+function pointsFor(correct, streakBefore, secondsLeft, timerOn){
+  if(!correct) return 0;
+  var p = 100 + Math.min(streakBefore, 5) * 10;
+  if(timerOn) p += Math.max(0, Math.floor(secondsLeft)) * 2;
+  return p;
+}
+function percent(correct, total){ return total > 0 ? Math.round(100 * correct / total) : 0; }
+function isPass(pct){ return pct >= PASS_MARK; }
+function gradeFor(pct){
+  if(pct >= 90) return "A"; if(pct >= 80) return "B";
+  if(pct >= PASS_MARK) return "C"; if(pct >= 50) return "D"; return "F";
+}
+function shuffle(arr, rand){
+  var a = arr.slice(); rand = rand || Math.random;
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(rand() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function pickExam(bank, n, rand){ return shuffle(bank, rand).slice(0, Math.min(n, bank.length)); }
+function categoryStats(answers){
+  var out = {};
+  answers.forEach(function(x){
+    if(!out[x.c]) out[x.c] = {correct:0, total:0, pct:0};
+    out[x.c].total++; if(x.correct) out[x.c].correct++;
+  });
+  Object.keys(out).forEach(function(k){ out[k].pct = percent(out[k].correct, out[k].total); });
+  return out;
+}
+function updateBest(best, result){
+  if(!best || result.pct > best.pct || (result.pct === best.pct && result.points > best.points)){
+    return {pct:result.pct, points:result.points, mode:result.mode, date:result.date, isNew:true};
+  }
+  return {pct:best.pct, points:best.points, mode:best.mode, date:best.date, isNew:false};
+}
+function validateBank(bank){
+  var problems = [];
+  if(bank.length < 40) problems.push("bank has fewer than 40 questions");
+  var seen = {}, perCat = {};
+  bank.forEach(function(q, i){
+    if(!CATS[q.c]) problems.push("q"+i+": unknown category "+q.c);
+    perCat[q.c] = (perCat[q.c]||0) + 1;
+    ["en","ar"].forEach(function(l){
+      if(!q.q[l] || q.q[l].length < 10) problems.push("q"+i+": missing question "+l);
+      if(!q.o[l] || q.o[l].length !== 4) problems.push("q"+i+": options "+l+" != 4");
+      else q.o[l].forEach(function(o){ if(!o) problems.push("q"+i+": empty option "+l); });
+      if(!q.e[l] || q.e[l].length < 15) problems.push("q"+i+": missing explanation "+l);
+    });
+    if(typeof q.a !== "number" || q.a < 0 || q.a > 3) problems.push("q"+i+": bad answer index");
+    if(seen[q.q.en]) problems.push("q"+i+": duplicate question");
+    seen[q.q.en] = true;
+  });
+  Object.keys(CATS).forEach(function(c){
+    if(!perCat[c] || perCat[c] < 5) problems.push("category "+c+" has fewer than 5 questions");
+  });
+  return problems;
+}
+/* ===== End pure logic ===== */
+
+/* ===== UI ===== */
+var $ = function(id){ return document.getElementById(id); };
+var lang = "ar", mode = "practice", selCat = "all";
+var queue = [], pos = 0, score = 0, streak = 0, bestStreak = 0, correctCount = 0;
+var answers = [], answered = false, timerId = null, secondsLeft = 0, currentOrder = [];
+try{ lang = localStorage.getItem("wct_lang") || "ar"; }catch(e){}
+if(lang !== "ar" && lang !== "en") lang = "ar";
+
+function t(){ return T[lang]; }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function show(id){
+  ["home","quiz","result"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); });
+  window.scrollTo(0,0);
+}
+function loadBest(){
+  try{ return JSON.parse(localStorage.getItem("wct_best") || "null"); }catch(e){ return null; }
+}
+function renderBest(){
+  var b = loadBest(), box = $("best-box");
+  if(!b){ box.innerHTML = "<div><span>" + esc(t().noBest) + "</span></div>"; return; }
+  box.innerHTML =
+    "<div><b>" + b.pct + "%</b><span>" + esc(t().bestPct) + "</span></div>" +
+    "<div><b>" + b.points + "</b><span>" + esc(t().bestPts) + "</span></div>";
+}
+function renderCats(){
+  var box = $("cat-chips"); box.innerHTML = "";
+  var all = document.createElement("button");
+  all.type = "button"; all.className = "chip" + (selCat === "all" ? " sel" : "");
+  all.textContent = t().allCats + " (" + QUESTIONS.length + ")";
+  all.onclick = function(){ selCat = "all"; renderCats(); };
+  box.appendChild(all);
+  Object.keys(CATS).forEach(function(c){
+    var n = QUESTIONS.filter(function(q){ return q.c === c; }).length;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (selCat === c ? " sel" : "");
+    b.textContent = CATS[c][lang] + " (" + n + ")";
+    b.onclick = function(){ selCat = c; renderCats(); };
+    box.appendChild(b);
+  });
+}
+function setMode(m){
+  mode = m;
+  $("mode-practice").classList.toggle("sel", m === "practice");
+  $("mode-exam").classList.toggle("sel", m === "exam");
+  $("cat-box").classList.toggle("hidden", m === "exam");
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  var x = t();
+  $("app-title").textContent = x.title; $("app-sub").textContent = x.sub;
+  $("lang-btn").textContent = x.langBtn;
+  $("home-h").textContent = x.homeH; $("home-p").textContent = x.homeP;
+  $("mode-practice-t").textContent = x.practiceT; $("mode-practice-d").textContent = x.practiceD;
+  $("mode-exam-t").textContent = x.examT; $("mode-exam-d").textContent = x.examD;
+  $("cat-label").textContent = x.catLabel;
+  $("timer-t").textContent = x.timerT; $("timer-d").textContent = x.timerD;
+  $("sound-t").textContent = x.soundT; $("sound-d").textContent = x.soundD;
+  $("start-btn").textContent = x.start;
+  $("quit-btn").textContent = x.quit;
+  $("res-h").textContent = x.resH; $("res-pct-lbl").textContent = x.pctLbl;
+  $("st-correct-l").textContent = x.stCorrect; $("st-points-l").textContent = x.stPoints;
+  $("st-streak-l").textContent = x.stStreak;
+  $("cat-res-h").textContent = x.catResH; $("review-h").textContent = x.reviewH;
+  $("again-btn").textContent = x.again; $("home-btn").textContent = x.home;
+  $("cert-h").textContent = x.certH; $("cert-p").textContent = x.certP;
+  $("cert-name").placeholder = x.certNamePh; $("cert-btn").textContent = x.certBtn;
+  $("print-btn").textContent = x.print;
+  $("foot").textContent = x.foot;
+  renderCats(); renderBest();
+  if(!$("quiz").classList.contains("hidden") && queue.length) renderQuestion(true);
+}
+$("lang-btn").onclick = function(){
+  lang = lang === "ar" ? "en" : "ar";
+  try{ localStorage.setItem("wct_lang", lang); }catch(e){}
+  applyLang();
+};
+$("mode-practice").onclick = function(){ setMode("practice"); };
+$("mode-exam").onclick = function(){ setMode("exam"); };
+
+var audioCtx = null;
+function beep(ok){
+  if(!$("sound-toggle").checked) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = ok ? 880 : 220; o.type = "sine";
+    g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    o.start(); o.stop(audioCtx.currentTime + 0.26);
+  }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(ok ? 40 : [60,40,60]); }catch(e){}
+}
+
+function startGame(){
+  var pool = mode === "exam" ? pickExam(QUESTIONS, EXAM_QUESTIONS)
+    : shuffle(QUESTIONS.filter(function(q){ return selCat === "all" || q.c === selCat; }));
+  queue = pool; pos = 0; score = 0; streak = 0; bestStreak = 0; correctCount = 0; answers = [];
+  show("quiz"); renderQuestion(false);
+}
+$("start-btn").onclick = startGame;
+$("again-btn").onclick = startGame;
+$("home-btn").onclick = function(){ stopTimer(); show("home"); renderBest(); };
+$("quit-btn").onclick = function(){ stopTimer(); show("home"); renderBest(); };
+
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function startTimer(){
+  stopTimer();
+  var on = $("timer-toggle").checked;
+  $("timer-wrap").classList.toggle("hidden", !on);
+  $("hud-time").classList.toggle("hidden", !on);
+  if(!on) return;
+  secondsLeft = SECONDS_PER_QUESTION;
+  updateTimerUI();
+  timerId = setInterval(function(){
+    secondsLeft -= 0.25; updateTimerUI();
+    if(secondsLeft <= 0){ stopTimer(); answer(-1); }
+  }, 250);
+}
+function updateTimerUI(){
+  var s = Math.max(0, Math.ceil(secondsLeft));
+  $("hud-time").textContent = "⏱️ " + s + "s";
+  var bar = $("timer-bar");
+  bar.style.width = Math.max(0, 100 * secondsLeft / SECONDS_PER_QUESTION) + "%";
+  bar.classList.toggle("low", secondsLeft <= 10);
+}
+function renderQuestion(keepState){
+  var q = queue[pos]; if(!q) return;
+  if(!keepState){
+    answered = false;
+    currentOrder = shuffle([0,1,2,3]);
+    $("explain-box").classList.add("hidden"); $("explain-box").innerHTML = "";
+    $("next-btn").classList.add("hidden");
+  }
+  $("hud-q").textContent = t().question + " " + (pos + 1) + " " + t().of + " " + queue.length;
+  $("hud-score").textContent = "⭐ " + score + " " + t().points;
+  $("hud-streak").textContent = "🔥 " + streak + " " + t().streak;
+  $("prog-bar").style.width = (100 * pos / queue.length) + "%";
+  $("q-cat").textContent = CATS[q.c][lang];
+  $("q-text").textContent = q.q[lang];
+  var box = $("opts"); box.innerHTML = "";
+  var keys = ["A","B","C","D"];
+  currentOrder.forEach(function(optIdx, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    b.innerHTML = "<span class='key'>" + keys[i] + "</span><span>" + esc(q.o[lang][optIdx]) + "</span>";
+    if(answered){
+      b.disabled = true;
+      var last = answers[answers.length - 1];
+      if(optIdx === q.a) b.classList.add("correct");
+      else if(last && last.picked === optIdx) b.classList.add("wrong");
+    } else {
+      b.onclick = function(){ answer(optIdx); };
+    }
+    box.appendChild(b);
+  });
+  if(answered) showExplain();
+  else startTimer();
+}
+function answer(picked){
+  if(answered) return;
+  answered = true; stopTimer();
+  var q = queue[pos], ok = picked === q.a;
+  var gained = pointsFor(ok, streak, secondsLeft, $("timer-toggle").checked);
+  score += gained;
+  if(ok){ correctCount++; streak++; bestStreak = Math.max(bestStreak, streak); }
+  else streak = 0;
+  answers.push({c:q.c, q:q, picked:picked, correct:ok, gained:gained});
+  beep(ok);
+  renderQuestion(true);
+}
+function showExplain(){
+  var q = queue[pos], last = answers[answers.length - 1];
+  var verdict = last.picked === -1 ? t().timeout : (last.correct ? t().correct : t().wrong);
+  var box = $("explain-box");
+  box.className = "explain";
+  box.innerHTML = "<div class='verdict " + (last.correct ? "ok" : "no") + "'>" + esc(verdict) +
+    (last.gained ? " +" + last.gained + " " + esc(t().points) : "") + "</div>" +
+    "<b>" + esc(t().why) + "</b> " + esc(q.e[lang]);
+  var nb = $("next-btn");
+  nb.textContent = pos + 1 >= queue.length ? t().finish : t().next;
+  nb.classList.remove("hidden");
+  $("hud-score").textContent = "⭐ " + score + " " + t().points;
+  $("hud-streak").textContent = "🔥 " + streak + " " + t().streak;
+  $("prog-bar").style.width = (100 * (pos + 1) / queue.length) + "%";
+}
+$("next-btn").onclick = function(){
+  if(pos + 1 >= queue.length) finish();
+  else { pos++; renderQuestion(false); }
+};
+function confetti(){
+  var wrap = document.createElement("div"); wrap.className = "confetti";
+  var colors = ["#d4af37","#f3d97b","#35c759","#ffffff","#ffb340"];
+  for(var i = 0; i < 70; i++){
+    var p = document.createElement("i");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (1.6 + Math.random() * 1.8) + "s";
+    p.style.animationDelay = (Math.random() * 0.5) + "s";
+    wrap.appendChild(p);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(function(){ wrap.remove(); }, 4200);
+}
+var lastResult = null;
+function finish(){
+  stopTimer();
+  var pct = percent(correctCount, queue.length);
+  var passed = isPass(pct);
+  lastResult = {pct:pct, points:score, mode:mode, date:new Date().toISOString().slice(0,10),
+    correct:correctCount, total:queue.length, grade:gradeFor(pct), passed:passed};
+  var updated = updateBest(loadBest(), lastResult);
+  if(updated.isNew){
+    try{ localStorage.setItem("wct_best", JSON.stringify(
+      {pct:updated.pct, points:updated.points, mode:updated.mode, date:updated.date})); }catch(e){}
+  }
+  show("result");
+  $("score-ring").style.setProperty("--p", pct);
+  $("res-pct").textContent = pct + "%";
+  $("res-verdict").className = passed ? "pass" : "fail";
+  $("res-verdict").textContent = (passed ? t().pass : t().fail) + "  •  " + lastResult.grade +
+    (updated.isNew ? "  " + t().newBest : "");
+  $("res-msg").textContent = passed ? t().passMsg : t().failMsg;
+  $("st-correct").textContent = correctCount + "/" + queue.length;
+  $("st-points").textContent = score;
+  $("st-streak").textContent = bestStreak;
+  var stats = categoryStats(answers), cr = $("cat-res"); cr.innerHTML = "";
+  Object.keys(CATS).forEach(function(c){
+    if(!stats[c]) return;
+    var d = document.createElement("div"); d.className = "catrow";
+    d.innerHTML = "<div class='top'><span>" + esc(CATS[c][lang]) + "</span><b>" +
+      stats[c].correct + "/" + stats[c].total + " • " + stats[c].pct + "%</b></div>" +
+      "<div class='catbar'><i style='width:" + stats[c].pct + "%'></i></div>";
+    cr.appendChild(d);
+  });
+  var wrong = answers.filter(function(a){ return !a.correct; });
+  var rl = $("review-list"); rl.innerHTML = "";
+  if(!wrong.length) rl.innerHTML = "<p>" + esc(t().reviewNone) + "</p>";
+  wrong.forEach(function(a){
+    var d = document.createElement("div"); d.className = "review";
+    d.innerHTML = "<div class='rq'>" + esc(a.q.q[lang]) + "</div>" +
+      "<div class='ra'>✗ " + esc(t().yourAns) + ": " +
+        esc(a.picked === -1 ? t().noAns : a.q.o[lang][a.picked]) + "</div>" +
+      "<div class='rc'>✓ " + esc(t().rightAns) + ": " + esc(a.q.o[lang][a.q.a]) + "</div>" +
+      "<div class='re'>" + esc(a.q.e[lang]) + "</div>";
+    rl.appendChild(d);
+  });
+  $("cert-slot").innerHTML = "";
+  $("print-btn").classList.add("hidden");
+  if(passed) confetti();
+}
+$("cert-btn").onclick = function(){
+  if(!lastResult) return;
+  var name = $("cert-name").value.trim() || "—";
+  var dateStr = new Date().toLocaleDateString(lang === "ar" ? "ar-IQ" : "en-GB",
+    {year:"numeric", month:"long", day:"numeric"});
+  $("cert-slot").innerHTML =
+    "<div class='cert'><div class='seal'>🎓</div>" +
+    "<h3>" + esc(t().certTitle) + "</h3><div class='sub'>" + esc(t().certSub) + "</div>" +
+    "<p class='meta'>" + esc(t().certAwarded) + "</p>" +
+    "<div class='name'>" + esc(name) + "</div>" +
+    "<p class='meta'>" + esc(t().certCompleted) + " <b>" + lastResult.pct + "%</b> (" +
+      lastResult.correct + "/" + lastResult.total + ") • " + esc(t().points) + ": " + lastResult.points +
+      "<br>" + esc(t().certOn) + " " + esc(dateStr) + "</p>" +
+    "<div class='disc'>" + esc(t().certDisc) + "</div></div>";
+  $("print-btn").classList.remove("hidden");
+  $("cert-slot").scrollIntoView({behavior:"smooth", block:"center"});
+};
+$("print-btn").onclick = function(){ window.print(); };
+
+setMode("practice");
+applyLang();
+show("home");
+</script>
+</body>
+</html>
